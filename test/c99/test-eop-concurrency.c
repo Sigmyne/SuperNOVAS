@@ -194,7 +194,8 @@ int main(int argc, char **argv) {
   }
 
   for(i = 0; i < THREAD_COUNT; i++)
-    if(pthread_create(&threads[i], NULL, fetch_eop, &states[i])) {
+    errno = pthread_create(&threads[i], NULL, fetch_eop, &states[i]);
+    if(errno) {
       perror("ERROR! pthread_create");
       goto error; // @suppress("Goto statement used")
     }
